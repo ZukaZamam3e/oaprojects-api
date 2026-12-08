@@ -30,5 +30,6 @@ public enum CodeValueIds
     BENEFITS = 2004,
     REWARDS = 2005,
     TAX = 2006,
-    POPCORN_PASS = 2007
+    POPCORN_PASS = 2007,
+    POPCORN_PASS_SUBSCRIPTION = 2008,
 }

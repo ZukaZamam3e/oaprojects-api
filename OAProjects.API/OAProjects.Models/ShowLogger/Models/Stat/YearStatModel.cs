@@ -20,6 +20,8 @@ public class YearStatModel
 
     public int? TvRuntime { get; set; }
 
+    public int TvSeasonCnt { get; set; }
+
     public string TvRuntimeZ => ConvertRuntime(TvRuntime);
 
     public string TvStats => $"{TvCnt} ({TvNotTrackedCnt}){TvRuntimeZ}";
@@ -49,6 +51,14 @@ public class YearStatModel
     public decimal AListTickets { get; set; }
 
     public decimal AmcPurchases { get; set; }
+
+    public decimal AmcPopcornPass { get; set; }
+
+    public decimal AmcPopcornPassDiscountTotal { get; set; }
+
+    public decimal AmcPopcornTotal { get; set; }
+
+    public decimal AmcPopcornPassSavings => AmcPopcornPass + (AmcPopcornTotal - AmcPopcornPassDiscountTotal);
 
     public IEnumerable<YearStatDataModel> Data { get; set; }
 

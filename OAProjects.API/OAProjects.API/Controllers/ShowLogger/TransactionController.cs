@@ -53,7 +53,8 @@ public class TransactionController : BaseController
             {                
                 (int)CodeValueIds.BENEFITS,
                 (int)CodeValueIds.REWARDS,
-                (int)CodeValueIds.TAX 
+                (int)CodeValueIds.TAX,
+                (int)CodeValueIds.POPCORN_PASS
             };
 
             response.Model.TransactionTypeIds = _codeValueStore.GetCodeValues(m => m.CodeTableId == (int)CodeTableIds.TRANSACTION_TYPE_ID && !ignore.Contains(m.CodeValueId))
