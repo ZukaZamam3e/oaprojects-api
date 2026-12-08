@@ -19,6 +19,8 @@ public class YearStatDataModel
 
     public int WatchCount { get; set; }
 
+    public int SeasonCount { get; set; }
+
     public int? TotalRuntime { get; set; }
 
     public string TotalRuntimeZ => ConvertRuntime(TotalRuntime);

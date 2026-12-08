@@ -107,14 +107,16 @@ public class TransactionStore : ITransactionStore
         
         IEnumerable<TransactionItemModel> query = _context.SL_TRANSACTION
             .Where(m => m.SHOW_ID == null && m.USER_ID == userId)
-            .GroupBy(m => new { m.TRANSACTION_TYPE_ID, m.ITEM })
+            .GroupBy(m => new { m.ITEM, m.QUANTITY, m.TRANSACTION_TYPE_ID })
             .Select(m => new TransactionItemModel
             {
-                Item = m.Key.ITEM,
+                Key = $"{m.Key.ITEM}-{m.Key.QUANTITY}-{m.OrderByDescending(n => n.TRANSACTION_DATE).First().COST_AMT}",
                 TransactionTypeId = m.Key.TRANSACTION_TYPE_ID,
                 TransactionTypeIdZ = transactionTypeIds[m.Key.TRANSACTION_TYPE_ID],
-                Quantity = m.OrderByDescending(m => m.TRANSACTION_DATE).Last().QUANTITY,
-                CostAmt = m.OrderByDescending(m => m.TRANSACTION_DATE).Last().COST_AMT
+                Item = m.Key.ITEM,
+                Quantity = m.Key.QUANTITY,
+                LastTransactionDate = m.Max(n => n.TRANSACTION_DATE),
+                CostAmt = m.OrderByDescending(n => n.TRANSACTION_DATE).First().COST_AMT
             });
 
         return query;

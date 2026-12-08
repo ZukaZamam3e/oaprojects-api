@@ -146,6 +146,12 @@ namespace OAProjects.Data.ShowLogger.Migrations
                             CODE_VALUE_ID = 2007,
                             CODE_TABLE_ID = 2,
                             DECODE_TXT = "Popcorn Pass"
+                        },
+                        new
+                        {
+                            CODE_VALUE_ID = 2008,
+                            CODE_TABLE_ID = 2,
+                            DECODE_TXT = "Popcorn Pass Subscription"
                         });
                 });
 

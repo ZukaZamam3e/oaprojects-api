@@ -301,6 +301,9 @@ public class StatStore : IStatStore
                                                              AListTickets = g.Where(m => m.t.TRANSACTION_TYPE_ID == (int)CodeValueIds.ALIST_TICKET).Sum(m => m.t.COST_AMT),
                                                              AmcPurchases = g.Where(m => purchases.Contains(m.t.TRANSACTION_TYPE_ID)).Sum(m => m.t.COST_AMT)
                                                                             - g.Where(m => discounts.Contains(m.t.TRANSACTION_TYPE_ID)).Sum(m => m.t.COST_AMT),
+                                                             AmcPopcornPass = g.Where(m => m.t.TRANSACTION_TYPE_ID == (int)CodeValueIds.POPCORN_PASS_SUBSCRIPTION).Sum(m => m.t.COST_AMT),
+                                                             AmcPopcornPassDiscountTotal = g.Where(m => m.t.TRANSACTION_TYPE_ID == (int)CodeValueIds.POPCORN_PASS).Sum(m => m.t.COST_AMT),
+                                                             AmcPopcornTotal = g.Where(m => m.t.TRANSACTION_TYPE_ID == (int)CodeValueIds.POPCORN_PASS).Sum(m => m.t.COST_AMT * 2 + 0.01m),
                                                          }).Where(m => m.UserId == userId || friends.Contains(m.UserId)).ToList();
 
         IEnumerable<YearStatModel> tvRuntimes = (from x in _context.SL_SHOW
@@ -312,7 +315,9 @@ public class StatStore : IStatStore
                                                       UserId = g.Key.USER_ID,
                                                       Year = g.Key.Year,
                                                       TvCnt = g.Count(),
-                                                      TvRuntime = g.Sum(m => m.ei.RUNTIME) ?? 0
+                                                      TvRuntime = g.Sum(m => m.ei.RUNTIME) ?? 0,
+                                                      TvSeasonCnt = g.GroupBy(m => new { m.x.SHOW_NAME, m.x.SEASON_NUMBER })
+                                                                     .Count(seasonGroup => seasonGroup.Count() >= 5)
                                                   }).Where(m => m.UserId == userId || friends.Contains(m.UserId)).ToList();
 
         IEnumerable<YearStatModel> movieRuntimes = (from x in _context.SL_SHOW 
@@ -355,6 +360,7 @@ public class StatStore : IStatStore
                                                  Name = s.Name,
                                                  TvCnt = s.TvCnt,
                                                  TvNotTrackedCnt = s.TvCnt - (rtv?.TvCnt ?? 0),
+                                                 TvSeasonCnt = rtv?.TvSeasonCnt ?? 0,
                                                  TvRuntime = rtv?.TvRuntime,
                                                  MoviesCnt = s.MoviesCnt,
                                                  MoviesNotTrackedCnt = s.MoviesCnt - (rmovies?.MoviesCnt ?? 0),
@@ -364,7 +370,10 @@ public class StatStore : IStatStore
                                                  AmcRuntime = ramc?.AmcRuntime,
                                                  AListMembership = t?.AListMembership ?? 0,
                                                  AListTickets = t?.AListTickets ?? 0,
-                                                 AmcPurchases = t?.AmcPurchases ?? 0
+                                                 AmcPurchases = t?.AmcPurchases ?? 0,
+                                                 AmcPopcornPass = t?.AmcPopcornPass ?? 0,
+                                                 AmcPopcornPassDiscountTotal = t?.AmcPopcornPassDiscountTotal ?? 0,
+                                                 AmcPopcornTotal = t?.AmcPopcornTotal ?? 0,
                                              });
 
         return model;
@@ -380,7 +389,7 @@ public class StatStore : IStatStore
             .Where(m => tvEpisodeInfoIds.Contains(m.episode.TV_EPISODE_INFO_ID))
             .ToDictionary(m => m.episode.TV_EPISODE_INFO_ID, m => m.info);
 
-        IEnumerable < YearStatDataModel > tvData = (from x in _context.SL_SHOW
+        IEnumerable<YearStatDataModel> tvData = (from x in _context.SL_SHOW
                                                     join ei in _context.SL_TV_EPISODE_INFO on x.INFO_ID equals ei.TV_EPISODE_INFO_ID into eis
                                                     from ei in eis.DefaultIfEmpty()
                                                     where x.SHOW_TYPE_ID == (int)CodeValueIds.TV && x.USER_ID == userId && x.DATE_WATCHED.Year == year
@@ -394,6 +403,9 @@ public class StatStore : IStatStore
                                                         ShowTypeIdZ = showTypeIds[(int)CodeValueIds.TV],
                                                         TotalRuntime = g.Sum(m => m.ei.RUNTIME) ?? 0,
                                                         WatchCount = g.Count(),
+                                                        SeasonCount = g.Where(m => m.x.SEASON_NUMBER != null)
+                                                                                .GroupBy(m => m.x.SEASON_NUMBER)
+                                                                                .Count(seasonGroup => seasonGroup.Count() >= 5),
                                                         InfoBackdropUrl = g.Any(m => m.ei != null) ? _apisConfig.GetImageUrl(dictTvInfos[g.First().ei.TV_EPISODE_INFO_ID].API_TYPE, dictTvInfos[g.First().ei.TV_EPISODE_INFO_ID].BACKDROP_URL) : null,
                                                         InfoUrl = g.Any(m => m.ei != null) ? _apisConfig.GetTvInfoUrl(dictTvInfos[g.First().ei.TV_EPISODE_INFO_ID].API_TYPE, dictTvInfos[g.First().ei.TV_EPISODE_INFO_ID].API_ID) : null,
                                                     }).ToList();
