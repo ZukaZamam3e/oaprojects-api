@@ -505,6 +505,46 @@ namespace OAProjects.Data.ShowLogger.Migrations
                     b.ToTable("SL_USER_PREF");
                 });
 
+            modelBuilder.Entity("OAProjects.Data.ShowLogger.Entities.SL_VINYL_RECORD", b =>
+                {
+                    b.Property<int>("VINYL_RECORD_ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("VINYL_RECORD_ID"));
+
+                    b.Property<string>("ALBUM_TITLE")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ARTIST")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal?>("COST_AMT")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal");
+
+                    b.Property<string>("NOTES")
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<DateTime?>("PURCHASE_DATE")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("RELEASE_DATE")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("USER_ID")
+                        .HasColumnType("int");
+
+                    b.HasKey("VINYL_RECORD_ID");
+
+                    b.ToTable("SL_VINYL_RECORD");
+                });
+
             modelBuilder.Entity("OAProjects.Data.ShowLogger.Entities.SL_WATCHED", b =>
                 {
                     b.Property<int>("WATCHED_ID")
