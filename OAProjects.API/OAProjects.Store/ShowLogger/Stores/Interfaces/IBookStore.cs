@@ -12,6 +12,6 @@ public interface IBookStore : IStore
 
     int UpdateBook(int userId, BookModel model);
 
-    bool DeleteBook(int userId, int showId);
+    bool DeleteBook(int userId, int bookId);
 
 }

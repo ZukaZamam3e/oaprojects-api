@@ -33,6 +33,9 @@ using OAProjects.API.Validators.ShowLogger.Watched;
 using OAProjects.Models.ShowLogger.Models.Watched;
 using OAProjects.Models.ShowLogger.Requests.Watched;
 using TMDbLib.Client;
+using OAProjects.Models.ShowLogger.Models.VinylRecord;
+using OAProjects.Models.ShowLogger.Requests.VinylRecord;
+using OAProjects.API.Validators.ShowLogger.VinylRecord;
 
 namespace OAProjects.API.Setup;
 
@@ -66,6 +69,7 @@ public static class ShowLoggerSetup
         services.AddTransient<ILoginStore, LoginStore>();
         services.AddTransient<IWhatsNextStore, WhatsNextStore>();
         services.AddTransient<IWatchedStore, WatchedStore>();
+        services.AddTransient<IVinylRecordStore, VinylRecordStore>();
 
         services.AddScoped<IValidator<ShowModel>, ShowValidator>();
         services.AddScoped<IValidator<ShowTransactionModel>, ShowTransactionValidator>();
@@ -107,6 +111,9 @@ public static class ShowLoggerSetup
         services.AddScoped<IValidator<CreateWatchedModel>, CreateWatchedValidator>();
         services.AddScoped<IValidator<WatchedIdRequest>, WatchedIdValidator>();
         services.AddScoped<IValidator<WatchedModel>, WatchedValidator>();
+
+        services.AddScoped<IValidator<VinylRecordModel>, VinylRecordValidator>();
+        services.AddScoped<IValidator<VinylRecordIdRequest>, VinylRecordIdValidator>();
 
         return services;
     }

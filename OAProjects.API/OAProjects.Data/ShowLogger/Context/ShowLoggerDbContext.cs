@@ -27,6 +27,7 @@ public class ShowLoggerDbContext : DbContext
     public DbSet<SL_TV_EPISODE_ORDER> SL_TV_EPISODE_ORDER { get; set; }
     public DbSet<SL_WHATS_NEXT_SUB> SL_WHATS_NEXT_SUB { get; set; }
     public DbSet<SL_WATCHED> SL_WATCHED { get; set; }
+    public DbSet<SL_VINYL_RECORD> SL_VINYL_RECORD { get; set; }
 
     public DbSet<SL_YEAR_STATS_DATA_VW> SL_YEAR_STATS_DATA_VW { get; set; }
 
@@ -327,6 +328,27 @@ public class ShowLoggerDbContext : DbContext
 
             entity.Property(e => e.INFO_ID)
                 .IsRequired();
+        });
+
+        modelBuilder.Entity<SL_VINYL_RECORD>(entity =>
+        {
+            entity.Property(e => e.VINYL_RECORD_ID)
+                .ValueGeneratedOnAdd();
+            entity.Property(e => e.USER_ID)
+                .IsRequired();
+            entity.Property(e => e.ARTIST)
+                .HasMaxLength(100)
+                .IsRequired();
+            entity.Property(e => e.ALBUM_TITLE)
+                .HasMaxLength(100)
+                .IsRequired();
+            entity.Property(e => e.RELEASE_DATE);
+            entity.Property(e => e.PURCHASE_DATE);
+            entity.Property(e => e.COST_AMT)
+                .HasColumnType("decimal")
+                .HasPrecision(6, 2);
+            entity.Property(e => e.NOTES)
+                .HasMaxLength(250);
         });
 
         modelBuilder.Entity<SL_YEAR_STATS_DATA_VW>()
