@@ -52,6 +52,7 @@ public class ShowLoggerDbContext : DbContext
         modelBuilder.Entity<SL_TV_EPISODE_ORDER>().HasKey(m => m.TV_EPISODE_ORDER_ID);
         modelBuilder.Entity<SL_WHATS_NEXT_SUB>().HasKey(m => m.WHATS_NEXT_SUB_ID);
         modelBuilder.Entity<SL_WATCHED>().HasKey(m => m.WATCHED_ID);
+        modelBuilder.Entity<SL_VINYL_RECORD>().HasKey(m => m.VINYL_RECORD_ID);
 
         modelBuilder.Entity<SL_TV_INFO>().HasMany(m => m.EPISODE_INFOS)
             .WithOne(m => m.TV_INFO)
